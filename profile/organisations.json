@@ -1,6 +1,6 @@
 {
 "source": "https://www.gov.uk/api/organisations",
-"read": "2026-11-23",
+"read": "2026-11-30",
 "via": "GOV.UK organisations API, read directly",
 "prov": "V",
 "count": 1273,
@@ -2170,7 +2170,7 @@
 "title": "Defence Equipment and Support",
 "abbr": "DE&S",
 "type": "Executive agency",
-"status": "live",
+"status": "closed",
 "uri": "https://www.gov.uk/government/organisations/defence-equipment-and-support"
 },
 {
@@ -5658,7 +5658,7 @@
 "title": "National Armaments",
 "abbr": "NA",
 "type": "Sub organisation",
-"status": "joining",
+"status": "live",
 "uri": "https://www.gov.uk/government/organisations/national-armaments"
 },
 {
@@ -7718,12 +7718,12 @@
 "uri": "https://www.gov.uk/government/organisations/preventing-sexual-violence-in-conflict-initiative"
 },
 {
-"slug": "prime-ministers-office-10-downing-street",
-"title": "Prime Minister's Office, 10 Downing Street",
+"slug": "prime-ministers-office-no-10",
+"title": "Prime Minister's Office, No 10",
 "abbr": "Number 10",
 "type": "Executive office",
 "status": "live",
-"uri": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street"
+"uri": "https://www.gov.uk/government/organisations/prime-ministers-office-no-10"
 },
 {
 "slug": "prison-services-pay-review-body",
