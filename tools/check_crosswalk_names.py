@@ -107,18 +107,21 @@ def fetch(url, attempts=3, wait=10, sleep=time.sleep):
     wait, then twice wait, seconds between tries (D-055); anything else, such as a 404, fails at once, and the last
     error is raised if every try fails, so a definition that has really gone still fails the build."""
     req = urllib.request.Request(url, headers={'User-Agent': 'dcat-ap-uk-crosswalks/1.0 (+https://github.com/cyberdudeuk/dcat-ap-uk)'})
-    for n in range(1, attempts + 1):
+
+    def read():
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode('utf-8', errors='ignore')
+    for n in range(1, attempts):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode('utf-8', errors='ignore')
+            return read()
         except urllib.error.HTTPError as e:
-            if e.code < 500 or n == attempts:
+            if e.code < 500:
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if n == attempts:
-                raise
+            pass
         print(f'retrying {url} ({n} of {attempts - 1})', file=sys.stderr)
         sleep(wait * n)
+    return read()  # the last try: any error is raised
 
 
 def borrowed_terms(ext, prefixes):
