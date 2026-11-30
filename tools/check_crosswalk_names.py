@@ -14,6 +14,8 @@ Needs network access; CI runs it on every build. Exit 1 on any missing element.
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -100,10 +102,23 @@ def raw(url):
     return [url]
 
 
-def fetch(url):
+def fetch(url, attempts=3, wait=10, sleep=time.sleep):
+    """The text at url. A server error (5xx) or a dropped connection is tried again, up to attempts times in all, waiting
+    wait, then twice wait, seconds between tries (D-055); anything else, such as a 404, fails at once, and the last
+    error is raised if every try fails, so a definition that has really gone still fails the build."""
     req = urllib.request.Request(url, headers={'User-Agent': 'dcat-ap-uk-crosswalks/1.0 (+https://github.com/cyberdudeuk/dcat-ap-uk)'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode('utf-8', errors='ignore')
+    for n in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode('utf-8', errors='ignore')
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or n == attempts:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if n == attempts:
+                raise
+        print(f'retrying {url} ({n} of {attempts - 1})', file=sys.stderr)
+        sleep(wait * n)
 
 
 def borrowed_terms(ext, prefixes):

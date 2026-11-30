@@ -1,9 +1,13 @@
 """D-045: crosswalk element names drifted from the standards they map to (HDR UK 4 and GEMINI 2.3 renamed five).
 
 Offline tests of tools/check_crosswalk_names.py, which CI runs against the published definitions on every build."""
+import contextlib
+import io
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 from urllib.parse import urlparse
 
 import yaml
@@ -68,6 +72,51 @@ class ExtensionTerms(unittest.TestCase):
                 if al.get('prov') == 'V':
                     with self.subTest(extension=e['id'], standard=al['name']):
                         self.assertRegex(str(al.get('checked', '')), r'^\d{4}-\d{2}-\d{2}$')
+
+
+class TransientFetchErrors(unittest.TestCase):
+    """D-055: the weekly build of 23 November 2026 failed because one definition's server answered 503 once."""
+
+    def answers(self, *outcomes):
+        """Patch urlopen to give each outcome in turn: an exception to raise or a body to return."""
+        calls = []
+
+        def urlopen(req, timeout):
+            calls.append(req.full_url)
+            o = outcomes[len(calls) - 1]
+            if isinstance(o, BaseException):
+                raise o
+            return contextlib.nullcontext(io.BytesIO(o.encode()))
+        patch = mock.patch.object(c.urllib.request, 'urlopen', urlopen)
+        patch.start()
+        self.addCleanup(patch.stop)
+        return calls
+
+    @staticmethod
+    def http(code):
+        return urllib.error.HTTPError('https://example.org/def', code, 'Backend.max_conn reached', {}, None)
+
+    def test_a_server_error_is_tried_again(self):
+        calls, waits = self.answers(self.http(503), 'dcat:Dataset'), []
+        self.assertEqual(c.fetch('https://example.org/def', sleep=waits.append), 'dcat:Dataset')
+        self.assertEqual((len(calls), waits), (2, [10]))
+
+    def test_negative_a_lasting_server_error_still_fails(self):
+        calls, waits = self.answers(*[self.http(503)] * 3), []
+        with self.assertRaises(urllib.error.HTTPError):
+            c.fetch('https://example.org/def', sleep=waits.append)
+        self.assertEqual((len(calls), waits), (3, [10, 20]))
+
+    def test_negative_a_missing_definition_fails_at_once(self):
+        calls, waits = self.answers(self.http(404)), []
+        with self.assertRaises(urllib.error.HTTPError):
+            c.fetch('https://example.org/def', sleep=waits.append)
+        self.assertEqual((len(calls), waits), (1, []))
+
+    def test_a_dropped_connection_is_tried_again(self):
+        calls, waits = self.answers(urllib.error.URLError('timed out'), 'dcat:Dataset'), []
+        self.assertEqual(c.fetch('https://example.org/def', sleep=waits.append), 'dcat:Dataset')
+        self.assertEqual(len(calls), 2)
 
 
 class AlignmentBadges(unittest.TestCase):
