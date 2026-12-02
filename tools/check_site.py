@@ -515,6 +515,17 @@ def run(site, quiet=False):
 
 
 # Each break damages a copy of the site in the way the check exists to catch.
+def _plant_flag_mismatch(s):
+    """Deliberate break for C-24 (D-056): declare a change flag the reuse page does not show. It edits changes-since.json, not the
+    page, so it holds whatever the current baseline flags: the old break looked for reuse.html's "new" flag, which a
+    flags reset (30 November 2026) turned into "updated", and the vaccination then crashed instead of testing."""
+    cj = s / 'downloads' / 'changes-since.json'
+    ch = json.loads(cj.read_text(encoding='utf-8'))
+    shown = (ch['pages'].get('reuse') or {}).get('page')
+    ch['pages']['reuse'] = {'page': 'updated' if shown == 'new' else 'new', 'sections': {}}
+    cj.write_text(json.dumps(ch), encoding='utf-8')
+
+
 def _sub(f, a, b, count=1):
     t = f.read_text(encoding='utf-8')
     if a not in t:
@@ -548,7 +559,7 @@ BREAKS = {
     'C-17': _plant_repo,
     'C-19': lambda s: _sub(s / 'index.html', '<main id="main"', '<main style="color:red" id="main"'),
     'C-20': lambda s: _sub(s / 'builder.html', 'id="b-level"', 'id="b-level-gone"'),
-    'C-24': lambda s: _sub(s / 'reuse.html', '<p class="pageflag"><span class="flag new">', '<p class="pageflag"><span class="flag">'),
+    'C-24': _plant_flag_mismatch,
     'C-23': lambda s: _sub(s / 'governance.html', '<h2 id="adrs"', '<p>Office of the Government Chief Data Officer</p><h2 id="adrs"'),
     'C-22': lambda s: _sub(s / 'requirements.html', '<h2 id="controlled">', '<p>REL FVEY</p><h2 id="controlled">'),
     'C-21': lambda s: _sub(s / 'types.html', 'template=change-request.yml', 'template=no-such-form.yml'),
