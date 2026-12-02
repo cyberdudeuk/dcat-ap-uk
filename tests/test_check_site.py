@@ -52,3 +52,40 @@ class RegisterIds(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ChangeFlagBreak(unittest.TestCase):
+    """D-056: the C-24 break follows downloads/changes-since.json, so it still works after the flags are reset."""
+
+    PAGE = '<html><body><h1>Reuse</h1>{flag}<main id="main"></main></body></html>'
+
+    def _site(self, tmp, flagged):
+        import json
+        site = Path(tmp)
+        (site / 'downloads').mkdir()
+        pages = {'reuse': {'page': flagged, 'sections': {}}}
+        (site / 'downloads' / 'changes-since.json').write_text(json.dumps({'pages': pages}), encoding='utf-8')
+        flag = f'<p class="pageflag"><span class="flag {flagged}">x</span></p>' if flagged else ''
+        (site / 'reuse.html').write_text(self.PAGE.format(flag=flag), encoding='utf-8')
+        (site / 'index.html').write_text('<nav class="gbar"></nav>', encoding='utf-8')
+        return site
+
+    def _caught(self, site):
+        check = next(c for c in check_site.CHECKS if c.__doc__.startswith('C-24'))
+        return bool(check(site, []))
+
+    def test_break_works_for_an_updated_page(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            site = self._site(tmp, 'updated')
+            self.assertFalse(self._caught(site))
+            check_site.BREAKS['C-24'](site)
+            self.assertTrue(self._caught(site))
+
+    def test_negative_break_works_when_nothing_is_flagged(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            site = self._site(tmp, None)
+            self.assertFalse(self._caught(site))
+            check_site.BREAKS['C-24'](site)
+            self.assertTrue(self._caught(site))
