@@ -529,6 +529,21 @@ def _plant_repo(s):
     SCAN_ROOT[0] = repo
 
 
+def _unflag_a_changed_page(s):
+    # Follow downloads/changes-since.json, not a fixed page: the change flags
+    # are reset at each release, so which pages are flagged (and whether as
+    # new or updated) changes over time.
+    cj = s / 'downloads' / 'changes-since.json'
+    ch = json.loads(cj.read_text(encoding='utf-8'))
+    for key, v in ch['pages'].items():
+        if v['page']:
+            _sub(s / f'{key}.html', f'<p class="pageflag"><span class="flag {v["page"]}">', '<p class="pageflag"><span class="flag">')
+            return
+    # Nothing is flagged: claim a page changed, so its missing flag must be caught.
+    ch['pages']['reuse'] = {'page': 'new', 'sections': {}}
+    cj.write_text(json.dumps(ch), encoding='utf-8')
+
+
 BREAKS = {
     'C-01': lambda s: _sub(s / 'index.html', "default-src 'self'", "default-src *; script-src 'unsafe-inline'"),
     'C-02': lambda s: _sub(s / 'index.html', '<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="https://cdn.example.com/x.css">'),
@@ -548,7 +563,7 @@ BREAKS = {
     'C-17': _plant_repo,
     'C-19': lambda s: _sub(s / 'index.html', '<main id="main"', '<main style="color:red" id="main"'),
     'C-20': lambda s: _sub(s / 'builder.html', 'id="b-level"', 'id="b-level-gone"'),
-    'C-24': lambda s: _sub(s / 'reuse.html', '<p class="pageflag"><span class="flag new">', '<p class="pageflag"><span class="flag">'),
+    'C-24': _unflag_a_changed_page,
     'C-23': lambda s: _sub(s / 'governance.html', '<h2 id="adrs"', '<p>Office of the Government Chief Data Officer</p><h2 id="adrs"'),
     'C-22': lambda s: _sub(s / 'requirements.html', '<h2 id="controlled">', '<p>REL FVEY</p><h2 id="controlled">'),
     'C-21': lambda s: _sub(s / 'types.html', 'template=change-request.yml', 'template=no-such-form.yml'),
