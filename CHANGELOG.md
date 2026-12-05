@@ -4,6 +4,12 @@ All notable changes to DCAT-AP-UK. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+### Changed (sources re-verified, 5 December 2026; #54)
+
+- **DCAT-AP.de 3.0:** the toolkit no longer says the published SHACL rules cover version 2.0 only. Rules for 3.0 have been in beta since 6 December 2024, in the EU Interoperability Test Bed validator; the released rules cover 2.0.
+- **llms.txt:** the source is now v2 of the proposal (August 2026). What the toolkit relies on is unchanged: a markdown file at a site's root or under a path. v2 keeps `Optional` sections as a convention, so the site's `llms.txt` still conforms.
+- **Dublin Core Metadata Element Set 1.1:** unchanged in substance (15 elements, issued 2012); the page now points readers to DCMI Metadata Terms.
+
 ### Added (ADR 0023, accepted 22 November 2026; change request #34)
 
 - **Sharing agreement.** A dataset or data service can link the agreement it is shared under through a qualified relation (`dcat:qualifiedRelation`) with the new role `ukcl:relation-role/sharing-agreement`, for example its entry in the Digital Economy Act register. Qualified relation is now allowed on data services too.
