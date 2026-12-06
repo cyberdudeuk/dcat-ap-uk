@@ -182,13 +182,15 @@ open_prs:
 # Sources the profile is built on and aligned to, in order of precedence. prov: V verified on read date; K background knowledge.
 sources:
   - id: panuk
-    title: Future pan-UK metadata architecture (DCAT-AP-UK founding specification and architecture blueprint)
+    title: Future pan-UK metadata architecture (umbrella for metadata and semantic interoperability)
     publisher: co-cddo on GitHub (private repository; access needed)
-    date: '2026-06-05'
+    date: '2026-12-06'
     url: https://github.com/co-cddo/future-panuk-metadata-architecture
     role: >-
-      The architecture blueprint for harmonising metadata across the UK's data ecosystems, with DCAT-AP-UK as its shared record.
-      This portal is offered as a working implementation of that profile. The repository is private, so its contents are not reproduced here.
+      The umbrella architecture for describing, identifying, exchanging and trusting public sector data across the UK, organised in
+      layers, each with its own components. DCAT-AP-UK is its describe layer: the record every catalogue and boundary interface
+      returns. The umbrella holds no profile content of its own; it reads its facts about this profile from this repository.
+      The repository is private, so its contents are not reproduced here.
     prov: P
   - id: dcat3
     title: Data Catalog Vocabulary (DCAT) Version 3

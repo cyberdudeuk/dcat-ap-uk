@@ -19,6 +19,7 @@ All notable changes to DCAT-AP-UK. The format follows [Keep a Changelog](https:/
 
 ### Decided
 
+- DCAT-AP-UK sits under the future pan-UK metadata architecture as its describe layer, and stays the only specification of the profile (ADR 0025, closes O-14; opens O-29 for a visible link up once the architecture is published). The strategy line and the infrastructure layer L4 now describe discovery as querying each body's boundary interface, with harvesting where a portal needs its own index.
 - Main does not require status checks (ADR 0024, closes O-28): publishing to Pages already waits for every check, and the upkeep routines push to main. The ruleset keeps blocking deletion and force pushes and requiring linear history.
 
 ### Changed (ADR 0022, accepted 22 November 2026)
