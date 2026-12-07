@@ -4,6 +4,11 @@ All notable changes to DCAT-AP-UK. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+### Changed (sources re-checked, 7 December 2026; #54)
+
+- **llms.txt:** the source is now v2.1 of the proposal (November 2026), which allows relative links in file lists with an optional `Base URL:` line. What the toolkit relies on is unchanged, and the change only adds, so the site's `llms.txt` still conforms.
+- **Re-verified source hashes recorded** for DCAT-AP.de 3.0, Dublin Core 1.1 and llms.txt, so the weekly health run stops flagging them. data.gov.uk topics is still flagged and still needs a person to re-verify it.
+
 ### Changed (sources re-verified, 5 December 2026; #54)
 
 - **DCAT-AP.de 3.0:** the toolkit no longer says the published SHACL rules cover version 2.0 only. Rules for 3.0 have been in beta since 6 December 2024, in the EU Interoperability Test Bed validator; the released rules cover 2.0.
