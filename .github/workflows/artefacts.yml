@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Privacy guard (no legal name in tracked files)
+        run: python3 .github/name-guard.py
       - name: Every rule can fail (negative tests)
         run: python3 tools/artefact_check.py --self-test
       - name: Documentation kit matches its manifest
