@@ -1,0 +1,250 @@
+{
+ "since": "1.3.0-rc.1",
+ "date": "2026-11-20",
+ "version": "1.3.0-rc.1",
+ "pages": {
+  "adopt": {
+   "page": "updated",
+   "sections": {
+    "levels": "updated",
+    "crosswalks": "updated"
+   }
+  },
+  "ai-ready": {
+   "page": "updated",
+   "sections": {
+    "pillars": "updated",
+    "llms": "updated"
+   }
+  },
+  "builder": {
+   "page": "updated",
+   "sections": {
+    "b-h": "updated"
+   }
+  },
+  "changes": {
+   "page": "updated",
+   "sections": {
+    "crosswalk": "updated"
+   }
+  },
+  "class-dataservice": {
+   "page": "updated",
+   "sections": {
+    "diagram": "updated",
+    "sum-O": "updated",
+    "p-qualifiedRelation-h": "new",
+    "p-sharingMethod-h": "new"
+   }
+  },
+  "class-dataset": {
+   "page": "updated",
+   "sections": {
+    "diagram": "updated",
+    "sum-O": "updated",
+    "p-sharingMethod-h": "new"
+   }
+  },
+  "class-relationship": {
+   "page": "updated",
+   "sections": {
+    "diagram": "updated",
+    "p-hadRole-h": "updated"
+   }
+  },
+  "codelists": {
+   "page": "updated",
+   "sections": {
+    "cl-licences-h": "updated",
+    "cl-language-h": "updated",
+    "cl-relation-role-h": "new",
+    "cl-sharing-method-h": "new",
+    "cl-statistics-status-h": "updated",
+    "orgs-h": "updated"
+   }
+  },
+  "connectors": {
+   "page": "updated",
+   "sections": {
+    "choose": "updated",
+    "map": "updated",
+    "kind-ranked": "updated",
+    "kind-platform": "updated",
+    "kind-catalogue": "updated",
+    "kind-open-source": "updated",
+    "ai": "updated",
+    "claude": "updated",
+    "reports": "updated",
+    "not-yet": "updated"
+   }
+  },
+  "estate": {
+   "page": "updated",
+   "sections": {
+    "architecture": "updated"
+   }
+  },
+  "examples": {
+   "page": "updated",
+   "sections": {
+    "ex-dataset-missing-values-h": "updated"
+   }
+  },
+  "extensions": {
+   "page": "updated",
+   "sections": {
+    "ext-health-h": "updated",
+    "ext-geospatial-h": "updated",
+    "ext-statistics-h": "updated",
+    "ext-transport-h": "updated",
+    "ext-hvd-h": "updated",
+    "ext-ai-ready-h": "updated",
+    "ext-dataspace-h": "updated",
+    "ext-organisations-h": "updated",
+    "ext-energy-h": "updated",
+    "ext-geodesy-h": "updated"
+   }
+  },
+  "governance": {
+   "page": "updated",
+   "sections": {
+    "adrs": "updated",
+    "defects": "updated",
+    "open": "updated",
+    "artefacts": "updated"
+   }
+  },
+  "index": {
+   "page": "updated",
+   "sections": {
+    "glance": "updated",
+    "tables": "updated",
+    "where": "updated"
+   }
+  },
+  "insights": {
+   "page": "updated",
+   "sections": {
+    "numbers": "updated",
+    "model": "updated",
+    "change": "updated",
+    "extensions": "updated",
+    "world": "updated"
+   }
+  },
+  "integrations": {
+   "page": "updated",
+   "sections": {
+    "kit": "updated"
+   }
+  },
+  "knowledge": {
+   "page": "updated",
+   "sections": {
+    "glossary": "updated",
+    "thesaurus": "updated",
+    "namespaces": "updated",
+    "taxonomy": "updated",
+    "graph": "updated"
+   }
+  },
+  "landscape": {
+   "page": "updated",
+   "sections": {
+    "profiles": "updated",
+    "matrix": "updated",
+    "emulate": "updated"
+   }
+  },
+  "lineage": {
+   "page": "updated",
+   "sections": {
+    "trace-h": "updated",
+    "everything": "updated"
+   }
+  },
+  "lockin": {
+   "page": "updated",
+   "sections": {
+    "policy": "updated",
+    "schedule": "updated"
+   }
+  },
+  "profile": {
+   "page": "updated",
+   "sections": {
+    "model": "updated",
+    "classes": "updated",
+    "explorer-h": "updated"
+   }
+  },
+  "properties": {
+   "page": "updated",
+   "sections": {
+    "p-qualifiedRelation-h": "updated",
+    "p-hadRole-h": "updated",
+    "p-sharingMethod-h": "new"
+   }
+  },
+  "requirements": {
+   "page": "updated",
+   "sections": {
+    "chain": "updated"
+   }
+  },
+  "reuse": {
+   "page": "updated",
+   "sections": {
+    "assets": "updated"
+   }
+  },
+  "standards": {
+   "page": "updated",
+   "sections": {
+    "relationships": "updated",
+    "standards": "updated"
+   }
+  },
+  "status": {
+   "page": "updated",
+   "sections": {
+    "routines": "updated",
+    "staleness": "updated",
+    "health": "updated",
+    "health-problems": "new",
+    "repair": "updated",
+    "automation": "updated",
+    "provenance": "updated",
+    "provenance-todo": "updated"
+   }
+  },
+  "strategy": {
+   "page": "updated",
+   "sections": {
+    "serves": "updated",
+    "layers": "updated",
+    "nations": "updated",
+    "sources": "updated"
+   }
+  },
+  "types": {
+   "page": "updated",
+   "sections": {
+    "types": "updated"
+   }
+  },
+  "weaver": {
+   "page": "updated",
+   "sections": {
+    "matrix": "updated"
+   }
+  },
+  "whats-new": {
+   "page": "updated",
+   "sections": {
+    "changed": "updated"
+   }
+  }
+ }
+}
